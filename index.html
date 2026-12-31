@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>De-Chi's Creation & Bridal Home</title>
+<meta property="og:title" content="De-Chi's Creation & Bridal Home">
+<meta property="og:description" content="Fabrics for native wear, weddings and every owambe. Order on WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://dechis.vercel.app/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/emblem.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Fabrics for native wear, weddings and every owambe, plus zips, beads, lining and trimmings. Ebowa Market, Owa-Ekei.">
+<style>
+@font-face{font-family:Marcellus;src:url(fonts/marcellus.woff2);font-display:swap}@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans.woff2);font-weight:400 700;font-display:swap}
+:root{color-scheme:light;--deep:#0b3d33;--ink:#14211c;--mute:#56645d;--line:#dfe4e0;--gold:#e2bd66;--soft:#f1f4f1}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#fdfefd;color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;margin:0;line-height:1.06;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px)}p{margin:0;max-width:56ch}a{color:inherit}img{display:block;width:100%;object-fit:cover}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.w{max-width:1240px;margin:auto;padding-inline:clamp(16px,3vw,32px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:99px;font-weight:600;text-decoration:none;background:var(--deep);color:#fff}
+.btn.g{background:var(--gold);color:#1d1604}.btn.o{background:none;box-shadow:inset 0 0 0 1.5px currentColor;color:inherit}
+.deep{background:var(--deep);color:#fff;transition:background .5s}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<style>
+nav{position:sticky;top:0;z-index:5}
+nav .w{display:flex;align-items:center;gap:clamp(12px,3vw,32px);height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:24px/1 Marcellus,serif;color:var(--gold);margin-right:auto;white-space:nowrap}
+.logo img{width:54px;height:45px}
+nav .l{text-decoration:none;padding:12px 0}nav .l:hover{text-decoration:underline;text-underline-offset:5px}
+nav .btn{min-height:44px;padding:0 18px;white-space:nowrap}
+@media(max-width:760px){nav .l{display:none}}
+</style>
+<nav class="deep"><div class="w">
+<a class="logo" href="#top"><img src="img/emblem.png" alt="">De-Chi's</a>
+<a class="l" href="#fabrics">Fabrics</a><a class="l" href="#accessories">Accessories</a><a class="l" href="#visit">Visit the shop</a>
+<button class="btn g" id="open">My order (<span id="count">0</span>)</button>
+</div></nav>
+
+<style>
+#top .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(700px,calc(100vh - 68px))}
+#top .t{padding:clamp(28px,5vw,72px) clamp(16px,4vw,64px) clamp(28px,4vw,56px) max(clamp(16px,3vw,32px),calc((100vw - 1176px)/2));display:flex;flex-direction:column;justify-content:center;gap:22px}
+h1{font-size:clamp(36px,4.8vw,64px)}
+#top .t>p{font-size:17px;color:#ffffffd9;max-width:44ch}
+#top .pic{position:relative;overflow:hidden}#top .pic img{position:absolute;inset:0;height:100%;object-position:50% 45%}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.pick{border-top:1px solid #ffffff38;padding-top:18px;margin-top:6px}
+.pick b{font-weight:600}.dots{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 0 -6px}
+.dot{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+.dot::before{content:"";width:28px;height:28px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px #ffffff8c}
+.dot[aria-pressed=true]::before{box-shadow:0 0 0 3px var(--ring,var(--deep)),0 0 0 5px var(--rim,#fff)}
+@media(max-width:760px){#top .in{grid-template-columns:minmax(0,1fr);min-height:0}#top .pic{height:46vh;min-height:300px;order:-1}#top .t{gap:16px;padding-top:24px}}
+</style>
+<header id="top" class="deep"><div class="in">
+<div class="t"><h1>Fabrics for native wear, weddings and every owambe</h1>
+<p>Lace, damask, aso oke, senator, ankara and bridal satins for men and women, with the zips, beads and lining to finish them.</p>
+<div class="cta"><a class="btn g" href="#fabrics">Shop fabrics</a><button class="btn o" id="heroAdd">Add this one</button></div>
+<div class="pick"><span>Floral metallic jacquard in <b id="heroName">Emerald</b></span><div class="dots" id="heroDots"></div></div></div>
+<div class="pic"><img id="heroPic" src="img/green.webp" alt="Floral metallic jacquard draped as a long skirt, Emerald"></div>
+</div></header>
+
+<style>
+#fabrics{padding-block:clamp(56px,8vw,104px)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:24px 4px 28px;margin-inline:-4px;scrollbar-width:none}
+.chip{flex:none;min-height:44px;padding:0 18px;border-radius:99px;box-shadow:inset 0 0 0 1px #b9c4bd;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 20px}
+.card .im{display:block;width:100%;overflow:hidden;background:var(--soft)}.card .im img{aspect-ratio:4/5}
+.card h3{font-size:21px;margin-top:14px}.card p{color:var(--mute);font-size:15px;line-height:1.45;margin-top:4px}
+.card .dots{--rim:var(--ink);--ring:#fff;margin-left:-8px;gap:0}.card .dot{width:36px}.card .dot::before{width:20px;height:20px;box-shadow:0 0 0 1px #0003}
+.card .dot[aria-pressed=true]::before{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--ink)}
+.add{min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}
+.sub{margin:clamp(56px,7vw,88px) 0 28px}.sub h2{font-size:clamp(26px,3vw,36px)}.sub p{color:var(--mute);margin-top:10px}
+#mat{grid-template-columns:repeat(5,minmax(0,1fr))}#mat .im img{aspect-ratio:1}#mat h3{font-size:19px}
+.more{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:36px}
+@media(max-width:1000px){.grid,#mat{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.grid,#mat{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}.card h3,#mat h3{font-size:18px}.card p{font-size:14px}.card .dot{width:32px;height:40px}}
+</style>
+<main><section id="fabrics" class="w">
+<h2>What are you sewing?</h2>
+<div class="chips" id="chips"></div>
+<div class="grid" id="photos"></div>
+<div class="sub"><h2>More materials in the shop</h2><p>These pictures are drawn to show the type of cloth. Ask on WhatsApp for photos of the colours in stock today.</p></div>
+<div class="grid" id="mat"></div>
+<div class="more" id="more"><span>We also stock</span></div>
+</section>
+
+<style>
+#accessories{padding-block:0 clamp(56px,7vw,96px)}#zip{display:block;width:100%;height:150px}
+#accessories .two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:32px 64px;margin-top:20px}
+#accessories .two p{color:#ffffffd0;margin-top:14px}
+#trims{border-top:1px solid #ffffff38}
+#trims button{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:16px;align-items:baseline;width:100%;padding:17px 0;border-bottom:1px solid #ffffff38}
+#trims b{font:24px/1.1 Marcellus,serif}#trims span{color:#ffffffc8}#trims i{font-style:normal;font-weight:600;color:var(--gold);text-decoration:underline;text-underline-offset:5px}
+#trims button:hover b{color:var(--gold)}
+@media(max-width:760px){#accessories .two{grid-template-columns:minmax(0,1fr)}#trims button{grid-template-columns:minmax(0,1fr) auto;gap:2px 16px}#trims span{grid-row:2;grid-column:1/-1;font-size:15px}#zip{height:110px}}
+</style>
+<section id="accessories" class="deep"><svg id="zip" aria-hidden="true"></svg><div class="w"><div class="two">
+<div><h2>Everything your tailor will ask for</h2><p>Buy the finishing with the fabric, so the colours match and nobody travels back for a zip.</p></div>
+<div id="trims"></div></div></div></section>
+
+<style>
+#how{padding-block:clamp(56px,8vw,104px)}#how ol{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px;counter-reset:n}
+#how li{counter-increment:n;border-top:2px solid var(--ink);padding-top:16px}#how li::before{content:counter(n);font:44px/1 Marcellus,serif;color:#8d6a17}
+#how h3{font-size:23px;margin:10px 0 6px}#how p{color:var(--mute)}
+@media(max-width:760px){#how ol{grid-template-columns:minmax(0,1fr)}}
+#visit{background:var(--soft)}#visit .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#visit img{height:100%;max-height:640px;object-position:50% 30%}
+#visit .t{padding:clamp(32px,6vw,88px) clamp(16px,5vw,72px);align-self:center}
+#visit dl{margin:26px 0 28px;display:grid;gap:16px}#visit dt{color:var(--mute);font-size:15px}#visit dd{margin:0;font-size:19px;line-height:1.4}
+#visit dd a{text-underline-offset:4px}
+@media(max-width:760px){#visit .in{grid-template-columns:minmax(0,1fr)}#visit img{height:300px}}
+footer .w{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;padding-block:36px}footer p{color:#ffffffc8}footer .logo{margin:0 auto 0 0}
+</style>
+<section id="how" class="w"><h2>How to order</h2><ol>
+<li><h3>Choose your fabrics</h3><p>Pick the colour and the number of yards. Not sure how many? Write the style in the note and we will advise.</p></li>
+<li><h3>Send the list on WhatsApp</h3><p>Your order arrives as one clear message. We reply with the price and what is in stock.</p></li>
+<li><h3>Pay and collect</h3><p>Pick up at the shop, or ask us about delivery to your area.</p></li></ol></section>
+
+<section id="visit"><div class="in"><img src="img/champagne.webp" alt="Champagne gold sunburst jacquard draped inside the shop" loading="lazy">
+<div class="t"><h2>Come and feel the fabric</h2><dl>
+<div><dt>Shop</dt><dd>Ebowa Market, by Owa-Ekei,<br>along the market road</dd></div>
+<div><dt>Call or WhatsApp</dt><dd><a href="tel:+2348039316046">+234 803 931 6046</a></dd></div>
+<div><dt>Instagram</dt><dd><a href="https://www.instagram.com/Kate_Maduka" target="_blank" rel="noopener">@Kate_Maduka</a></dd></div>
+<div><dt>Facebook</dt><dd>Kate Maduka</dd></div></dl>
+<div class="cta"><a class="btn" href="https://wa.me/2348039316046?text=Hello%20De-Chi%27s%2C%20please%20how%20do%20I%20find%20the%20shop%3F" target="_blank" rel="noopener">Ask for directions</a></div></div></div></section></main>
+<footer class="deep"><div class="w"><a class="logo" href="#top"><img src="img/emblem.png" alt="">De-Chi's</a><p>Creation & Bridal Home. Premium fabrics and tailoring accessories.</p></div></footer>
+
+<style>
+dialog{border:0;padding:0;color:var(--ink);background:#fff;max-width:none;max-height:none}dialog::backdrop{background:#0a1511a6}
+#item{width:min(860px,calc(100vw - 24px));max-height:calc(100dvh - 24px);margin:auto;overflow:auto}
+#item .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#item .in.no{grid-template-columns:minmax(0,1fr)}
+#iPic{height:100%;max-height:640px}#item .t{padding:28px clamp(18px,4vw,36px);display:grid;gap:16px;align-content:center}
+#item h2{font-size:30px;padding-right:44px}#item .dots{--ring:#fff;--rim:var(--ink);margin-top:0}#item .dot::before{box-shadow:0 0 0 1px #0003}
+#item .dot[aria-pressed=true]::before{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ink)}
+.x{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;z-index:1}
+label{display:grid;gap:6px;font-weight:600}input[type=text],textarea{width:100%;font-size:16px;font-weight:400;padding:11px 13px;border:1px solid #9fada5;border-radius:8px;background:#fff}textarea{min-height:76px;resize:vertical}
+.step{display:inline-flex;align-items:center;border:1px solid #9fada5;border-radius:99px;width:max-content}.step button{width:46px;height:44px;text-align:center;font-size:22px}.step output{min-width:78px;text-align:center;font-weight:600}
+@media(max-width:700px){#item .in{grid-template-columns:minmax(0,1fr)}#iPic{height:34vh}}
+#cart{width:min(460px,100vw);height:100dvh;margin:0 0 0 auto;overflow:auto}#cart .t{padding:22px clamp(16px,4vw,28px) 32px;display:grid;gap:20px}
+#lines{display:grid}.line{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}.line img,.line .ph{width:64px;height:78px;background:var(--deep)}
+.line h3{font:600 16px/1.3 "Instrument Sans",sans-serif}.line p{color:var(--mute);font-size:15px;overflow-wrap:anywhere}.line .r{display:flex;align-items:center;justify-content:space-between;margin-top:8px}.line .r>button{min-height:44px;text-decoration:underline;text-underline-offset:4px}
+fieldset{border:0;margin:0;padding:0;display:flex;gap:8px;flex-wrap:wrap}fieldset label{display:flex;align-items:center;gap:8px;font-weight:500;min-height:44px;padding:0 16px;border-radius:99px;box-shadow:inset 0 0 0 1px #9fada5}fieldset input{accent-color:var(--deep);width:18px;height:18px}
+[hidden]{display:none!important}#say{position:fixed;left:50%;bottom:22px;translate:-50% 0;background:var(--ink);color:#fff;padding:13px 22px;border-radius:99px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9;white-space:nowrap;max-width:94vw}#say.on{opacity:1}
+</style>
+<dialog id="item" aria-labelledby="iName"><button class="x" data-close aria-label="Close"><svg width="18" height="18" stroke="currentColor" stroke-width="2"><path d="M2 2l14 14M16 2L2 16"/></svg></button>
+<div class="in" id="iIn"><img id="iPic" alt=""><div class="t"><h2 id="iName"></h2><p id="iInfo"></p><p id="iPrice"></p>
+<div id="iCol"><span>Colour: <b id="iColName"></b></span><div class="dots" id="iDots"></div></div>
+<div class="step"><button id="less" aria-label="Fewer">−</button><output id="qty"></output><button id="plus" aria-label="More">+</button></div>
+<label for="iNote">Note (optional)<input type="text" id="iNote" maxlength="160"></label>
+<button class="btn" id="iAdd">Add to my order</button></div></div></dialog>
+
+<dialog id="cart" aria-labelledby="cH"><button class="x" data-close aria-label="Close"><svg width="18" height="18" stroke="currentColor" stroke-width="2"><path d="M2 2l14 14M16 2L2 16"/></svg></button>
+<div class="t"><h2 id="cH">My order</h2><p id="empty">Nothing here yet. Open any fabric, choose your yards and add it.</p>
+<div id="lines"></div><div id="form" style="display:grid;gap:18px"><p id="total"></p>
+<label for="who">Your name<input type="text" id="who" autocomplete="name"></label>
+<fieldset aria-label="How will you get it?"><label><input type="radio" name="get" value="pickup" id="g1" checked>Pick up</label><label><input type="radio" name="get" value="delivery" id="g2">Delivery</label></fieldset>
+<label for="where" id="whereL" hidden>Delivery area<input type="text" id="where" placeholder="Town and street"></label>
+<a class="btn" id="send" target="_blank" rel="noopener">Send order on WhatsApp</a><button class="btn o" id="copy">Copy order</button>
+<p style="color:var(--mute);font-size:15px">WhatsApp opens with your list typed in. Press send there to reach us on +234 803 931 6046.</p></div></div></dialog>
+<div id="say" role="status"></div>
+
+<script src="products.js"></script>
+<script>{
+const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ALL=[...PHOTOS,...MATERIALS,...MORE,...TRIMS], find=id=>ALL.find(p=>p.id===id);
+const pic=(p,c,small)=>p.drawn?`img/m-${p.id}.webp`:p.colours.length?`img/${small?'t-':''}${p.colours[c][1]}.webp`:'';
+const naira=n=>'₦'+n.toLocaleString('en-NG'), price=p=>p.price==null?'Ask for price':`${naira(p.price)} per ${p.unit}`;
+const units=(p,n)=>`${n} ${p.unit}${n>1?'s':''}`;
+const dots=(p,on)=>p.colours.map((c,i)=>`<button class="dot" style="--c:${c[2]}" data-i="${i}" aria-label="${c[0]}" title="${c[0]}" aria-pressed="${i===on}"></button>`).join('');
+const press=(box,i)=>box.querySelectorAll('[aria-pressed]').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+let S={cart:[],who:'',get:'pickup',where:''}, use='all', cur={}, hero=0;
+try{Object.assign(S,JSON.parse(localStorage.getItem('dechis-order')||'{}'))}catch{}
+S.cart=S.cart.filter(l=>find(l.id));
+const say=t=>{$('say').textContent=t;$('say').classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>$('say').classList.remove('on'),2200)};
+
+/* hero: the page takes its colour from the fabric */
+const TONE=['#0b3d33','#2b1460','#121f66','#0b3d61','#1a1a1c','#4b3709','#5f230c','#5a3a24','#5e2939'], H=PHOTOS[0];
+$('heroDots').innerHTML=dots(H,0);
+$('heroDots').onclick=e=>{const b=e.target.closest('.dot');if(!b)return;hero=+b.dataset.i;press($('heroDots'),hero);const c=H.colours[hero];
+ $('heroPic').src=pic(H,hero);$('heroPic').alt='Floral metallic jacquard draped as a long skirt, '+c[0];$('heroName').textContent=c[0];document.documentElement.style.setProperty('--deep',TONE[hero])};
+$('heroAdd').onclick=()=>show(H,hero);
+
+/* catalogue */
+const USES=[['all','Everything'],['women',"Women's native"],['men',"Men's native"],['bridal','Bridal'],['everyday','Everyday wear']];
+$('chips').innerHTML=USES.map(([k,n])=>`<button class="chip" data-k="${k}" aria-pressed="${k==='all'}">${n}</button>`).join('');
+const card=p=>`<article class="card" data-id="${p.id}"><button class="im" data-open aria-label="View ${esc(p.name)}"><img loading="lazy" src="${pic(p,0,1)}" alt="${esc(p.name)}"></button>
+<h3>${esc(p.name)}</h3><p>${esc(p.info)}</p>${p.colours.length>1?`<div class="dots">${dots(p,0)}</div>`:''}<button class="add" data-open>${p.price==null?'Choose yards':naira(p.price)+' a yard'}</button></article>`;
+const draw=()=>{const ok=p=>use==='all'||p.use.includes(use);$('photos').innerHTML=PHOTOS.filter(ok).map(card).join('');$('mat').innerHTML=MATERIALS.filter(ok).map(card).join('')};
+draw();
+$('chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;use=b.dataset.k;press($('chips'),USES.findIndex(u=>u[0]===use));draw()};
+for(const g of['photos','mat'])$(g).onclick=e=>{const a=e.target.closest('.card');if(!a)return;const p=find(a.dataset.id),d=e.target.closest('.dot');
+ if(d){a.dataset.c=d.dataset.i;press(a.querySelector('.dots'),+d.dataset.i);a.querySelector('img').src=pic(p,+d.dataset.i,1)}else if(e.target.closest('[data-open]'))show(p,+a.dataset.c||0)};
+$('more').insertAdjacentHTML('beforeend',MORE.map(p=>`<button class="chip" data-id="${p.id}">${p.name}</button>`).join(''));
+$('trims').innerHTML=TRIMS.map(p=>`<button data-id="${p.id}"><b>${p.name}</b><span>${p.info}</span><i>Add</i></button>`).join('');
+for(const g of['more','trims'])$(g).onclick=e=>{const b=e.target.closest('[data-id]');if(b)show(find(b.dataset.id),0)};
+
+/* one item */
+const paint=()=>{const{p,c,n}=cur,src=pic(p,c);$('iIn').classList.toggle('no',!src);$('iPic').hidden=!src;if(src)$('iPic').src=src;$('iPic').alt=p.name;
+ $('iName').textContent=p.name;$('iInfo').textContent=p.info||'';$('iInfo').hidden=!p.info;$('iPrice').textContent=price(p);
+ $('iCol').hidden=!p.colours.length;if(p.colours.length){$('iColName').textContent=p.colours[c][0];$('iDots').innerHTML=p.colours.length>1?dots(p,c):''}$('qty').textContent=units(p,n)};
+const show=(p,c)=>{cur={p,c,n:p.unit==='yard'?5:1};$('iNote').value='';$('iNote').placeholder=p.colours.length?'e.g. for a long gown, size 14':'e.g. colour, style or size you want';paint();$('item').showModal();$('item').scrollTop=0};
+$('iDots').onclick=e=>{const b=e.target.closest('.dot');if(b){cur.c=+b.dataset.i;paint();$('iDots').children[cur.c].focus()}};
+$('less').onclick=()=>{cur.n=Math.max(1,cur.n-1);paint()};$('plus').onclick=()=>{cur.n++;paint()};
+$('iAdd').onclick=()=>{const{p,c,n}=cur,note=$('iNote').value.trim(),same=S.cart.find(l=>l.id===p.id&&l.c===c&&l.note===note);same?same.n+=n:S.cart.push({id:p.id,c,n,note});$('item').close();save();say('Added to my order')};
+
+/* order */
+const label=l=>{const p=find(l.id);return p.name+(p.colours[l.c]?', '+p.colours[l.c][0]:'')};
+const text=()=>["Hello De-Chi's, I would like to order:",'',...S.cart.map((l,i)=>`${i+1}. ${label(l)}: ${units(find(l.id),l.n)}${l.note?` (${l.note})`:''}`),'',...(S.who.trim()?['Name: '+S.who.trim()]:[]),S.get==='pickup'?'I will pick up at the shop.':'Delivery to: '+(S.where.trim()||'(please ask me)'),'Please confirm the price and what is in stock.'].join('\n');
+const link=()=>{$('send').href=`https://wa.me/${SHOP.phone}?text=${encodeURIComponent(text())}`};
+const save=()=>{try{localStorage.setItem('dechis-order',JSON.stringify(S))}catch{}
+ $('count').textContent=S.cart.length;$('empty').hidden=!!S.cart.length;$('form').hidden=!S.cart.length;
+ $('lines').innerHTML=S.cart.map((l,i)=>{const p=find(l.id),s=pic(p,l.c,1);return `<div class="line">${s?`<img src="${s}" alt="">`:'<div class="ph"></div>'}<div><h3>${esc(label(l))}</h3><p>${l.note?esc(l.note)+'<br>':''}${p.price==null?'Price on WhatsApp':naira(p.price*l.n)}</p><div class="r"><span class="step"><button data-d="-1" data-i="${i}" aria-label="Fewer">−</button><output>${units(p,l.n)}</output><button data-d="1" data-i="${i}" aria-label="More">+</button></span><button data-rm="${i}">Remove</button></div></div></div>`}).join('');
+ const priced=S.cart.filter(l=>find(l.id).price!=null),sum=priced.reduce((a,l)=>a+find(l.id).price*l.n,0);$('total').hidden=!priced.length;$('total').innerHTML=`<b>Total ${naira(sum)}</b>${priced.length<S.cart.length?', plus items to be priced':''}`;
+ $('whereL').hidden=S.get!=='delivery';link()};
+$('lines').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.rm)S.cart.splice(+b.dataset.rm,1);else{const l=S.cart[+b.dataset.i];l.n=Math.max(1,l.n+ +b.dataset.d)}save()};
+const fill=()=>{$('who').value=S.who;$('where').value=S.where;$(S.get==='pickup'?'g1':'g2').checked=true;save()};
+for(const k of['who','where'])$(k).oninput=e=>{S[k]=e.target.value;save()};for(const g of['g1','g2'])$(g).onchange=e=>{S.get=e.target.value;save()};
+$('open').onclick=()=>{save();$('cart').showModal()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(text());say('Order copied')}catch{say('Copy was blocked. Use WhatsApp instead')}};
+for(const d of[$('item'),$('cart')])d.onclick=e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()};
+fill();
+
+/* zip drawing */
+const zip=()=>{const s=$('zip'),W=s.clientWidth,Ht=s.clientHeight,m=Ht/2,at=W*.42,g='#e2bd66';s.setAttribute('viewBox',`0 0 ${W} ${Ht}`);let o='';
+ const gap=x=>x<at?0:Math.pow((x-at)/(W-at),1.7)*m*1.5;
+ for(const k of[-1,1]){let d=`M0 ${m+k*9}`;for(let x=0;x<=W+20;x+=12)d+=`L${x} ${m+k*(9+gap(x))}`;o+=`<path d="${d}L${W+20} ${m+k*(Ht)}L0 ${m+k*Ht}Z" fill="#fdfefd" ${k>0?'opacity="0"':''}/><path d="${d}" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="9"/>`}
+ for(let x=4,i=0;x<W+10;x+=7,i++){const k=i%2?1:-1,y=m+k*(3+gap(x));if(y>-9&&y<Ht+9)o+=`<rect x="${x-2.4}" y="${y-6}" width="4.8" height="12" rx="1.6" fill="${g}"/>`}
+ o+=`<path d="M${at-16} ${m-13}h28l12 8v10l-12 8h-28z" fill="${g}" stroke="#7d5c14" stroke-width="1.5"/><rect x="${at-62}" y="${m-7}" width="54" height="14" rx="7" fill="${g}" stroke="#7d5c14" stroke-width="1.5"/><rect x="${at-55}" y="${m-3}" width="16" height="6" rx="3" fill="#7d5c14"/>`;s.innerHTML=o};
+const ro=new ResizeObserver(zip);ro.observe($('zip'));
+}</script>
+</body></html>
