@@ -124,7 +124,7 @@ h1{font-size:clamp(36px,4.8vw,64px)}
 @media(max-width:760px){#visit .in{grid-template-columns:minmax(0,1fr)}#visit img{height:300px}}
 footer .w{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;padding-block:36px}footer p{color:#ffffffc8}footer .logo{margin:0 auto 0 0}
 </style>
-<section id="bulk" hidden><div class="w"><p>Tailors and fashion schools: ask us for bulk prices.</p><a class="btn" href="https://wa.me/2348039316046?text=Hello%20De-Chi%27s%2C%20please%20I%20want%20to%20ask%20about%20bulk%20prices." target="_blank" rel="noopener">Ask for bulk prices</a></div></section>
+<section id="bulk" hidden><div class="w"><p>Tailors and fashion schools: ask us for bulk prices. We deliver bulk orders.</p><a class="btn" href="https://wa.me/2348039316046?text=Hello%20De-Chi%27s%2C%20please%20I%20want%20to%20ask%20about%20bulk%20prices." target="_blank" rel="noopener">Ask for bulk prices</a></div></section>
 
 <section id="how" class="w"><h2>How to order</h2><ol>
 <li><h3>Choose your fabrics</h3><p>Pick the colour and the number of yards. Not sure how many? Write the style in the note and we will advise.</p></li>
@@ -149,7 +149,7 @@ dialog{border:0;padding:0;color:var(--ink);background:#fff;max-width:none;max-he
 #item .dot[aria-pressed=true]::before{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ink)}
 .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;z-index:1}
 label{display:grid;gap:6px;font-weight:600}input[type=text],textarea{width:100%;font-size:16px;font-weight:400;padding:11px 13px;border:1px solid #9fada5;border-radius:8px;background:#fff}textarea{min-height:76px;resize:vertical}
-.qty{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.quick{display:flex;gap:8px;width:100%}.quick:empty{display:none}.quick button{min-height:44px;padding:0 15px;border-radius:99px;box-shadow:inset 0 0 0 1px #9fada5}.quick [aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}#metres{color:var(--mute)}#fin legend{padding:0;margin-bottom:8px}#fin div{display:flex;flex-wrap:wrap;gap:8px}
+.qty{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.quick{display:flex;gap:6px;width:100%}.quick:empty{display:none}.quick button{flex:0 1 48px;text-align:center;min-height:44px;padding:0;border-radius:99px;box-shadow:inset 0 0 0 1px #9fada5}.quick [aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}#metres{color:var(--mute)}#fin legend{padding:0;margin-bottom:8px}#fin div{display:flex;flex-wrap:wrap;gap:8px}
 .step{display:inline-flex;align-items:center;border:1px solid #9fada5;border-radius:99px;width:max-content}.step button{width:46px;height:44px;text-align:center;font-size:22px}.step output{min-width:78px;text-align:center;font-weight:600}
 @media(max-width:700px){#item .in{grid-template-columns:minmax(0,1fr)}#iPic{height:28vh}#iAdd{position:sticky;bottom:12px}}
 #cart{width:min(460px,100vw);height:100dvh;margin:0 0 0 auto;overflow:auto}#cart .t{padding:22px clamp(16px,4vw,28px) 32px;display:grid;gap:20px}
@@ -182,7 +182,9 @@ const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&
 const ALL=[...PHOTOS,...MATERIALS,...MORE,...TRIMS], find=id=>ALL.find(p=>p.id===id);
 const pic=(p,c,small)=>p.drawn?`img/m-${p.id}.webp`:p.colours.length?`img/${small?'t-':''}${p.colours[c][1]}.webp`:'';
 const naira=n=>'₦'+n.toLocaleString('en-NG'), price=p=>p.price==null?'Ask for price':`${naira(p.price)} per ${p.unit}`;
-const units=(p,n)=>`${n} ${p.unit}${n>1?'s':''}`;
+const units=(p,n)=>n===.5?'Half '+p.unit:`${n} ${p.unit}${n>1?'s':''}`;
+/* fabric moves in half yards, zips and beads in whole pieces */
+const step=(p,n,d)=>{const k=p.unit==='yard'?.5:1;return Math.max(k,n+d*k)};
 const dots=(p,on)=>p.colours.map((c,i)=>`<button class="dot" style="--c:${c[2]}" data-i="${i}" aria-label="${c[0]}" title="${c[0]}" aria-pressed="${i===on}"></button>`).join('');
 const press=(box,i)=>box.querySelectorAll('[aria-pressed]').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
 let S={cart:[],who:'',get:'pickup',where:''}, use='all', cur={}, hero=0;
@@ -227,12 +229,12 @@ $('trims').onclick=e=>{const b=e.target.closest('[data-id]');if(b)show(find(b.da
 /* one item */
 const paint=()=>{const{p,c,n}=cur,src=pic(p,c);$('iIn').classList.toggle('no',!src);$('iPic').hidden=!src;if(src)$('iPic').src=src;$('iPic').alt=p.name;
  $('iName').textContent=p.name;$('iInfo').textContent=p.info||'';$('iInfo').hidden=!p.info;$('iPrice').textContent=price(p);
- $('iCol').hidden=!p.colours.length;if(p.colours.length){$('iColName').textContent=p.colours[c][0];$('iDots').innerHTML=p.colours.length>1?dots(p,c):''}$('qty').textContent=units(p,n);const yd=p.unit==='yard';$('metres').textContent=yd?`about ${(n*.9144).toFixed(1)} metres`:'';$('quick').innerHTML=yd?[2,4,5,6,10].map(k=>`<button data-n="${k}" aria-pressed="${k===n}">${k}</button>`).join(''):''};
+ $('iCol').hidden=!p.colours.length;if(p.colours.length){$('iColName').textContent=p.colours[c][0];$('iDots').innerHTML=p.colours.length>1?dots(p,c):''}$('qty').textContent=units(p,n);const yd=p.unit==='yard';$('metres').textContent=yd?`about ${(n*.9144).toFixed(1)} metres${n%1?'. Half yards depend on the fabric, so we will confirm.':''}`:'';$('quick').innerHTML=yd?[.5,1,2,4,5,6,10].map(k=>`<button data-n="${k}" aria-pressed="${k===n}"${k<1?' aria-label="Half"':''}>${k<1?'½':k}</button>`).join(''):''};
 $('quick').onclick=e=>{const b=e.target.closest('button');if(b){cur.n=+b.dataset.n;paint();$('quick').querySelector(`[data-n="${cur.n}"]`).focus()}};
 const FIN=[['lining','Lining'],['zips','Zip'],['beads','Beads']];$('fin').querySelector('div').innerHTML=FIN.map(([k,n])=>`<label for="f-${k}"><input type="checkbox" id="f-${k}">${n}</label>`).join('');
 const show=(p,c)=>{$('fin').hidden=p.id.startsWith('t-');for(const[k]of FIN)$('f-'+k).checked=false;cur={p,c,n:p.unit==='yard'?5:1};$('iNote').value='';$('iNote').placeholder=p.colours.length?'e.g. for a long gown, size 14':'e.g. colour, style or size you want';paint();$('item').showModal();$('item').scrollTop=0};
 $('iDots').onclick=e=>{const b=e.target.closest('.dot');if(b){cur.c=+b.dataset.i;paint();$('iDots').children[cur.c].focus()}};
-$('less').onclick=()=>{cur.n=Math.max(1,cur.n-1);paint()};$('plus').onclick=()=>{cur.n++;paint()};
+$('less').onclick=()=>{cur.n=step(cur.p,cur.n,-1);paint()};$('plus').onclick=()=>{cur.n=step(cur.p,cur.n,1);paint()};
 $('iAdd').onclick=()=>{const{p,c,n}=cur,note=$('iNote').value.trim(),same=S.cart.find(l=>l.id===p.id&&l.c===c&&l.note===note);same?same.n+=n:S.cart.push({id:p.id,c,n,note});for(const[k]of FIN)if($('f-'+k).checked)S.cart.push({id:'t-'+k,c:0,n:k==='lining'?n:1,note:'to match '+p.name+(p.colours[c]?', '+p.colours[c][0]:'')});$('item').close();save();say('Added to my order')};
 
 /* order */
@@ -244,7 +246,7 @@ const save=()=>{try{localStorage.setItem('dechis-order',JSON.stringify(S))}catch
  $('lines').innerHTML=S.cart.map((l,i)=>{const p=find(l.id),s=pic(p,l.c,1);return `<div class="line">${s?`<img src="${s}" alt="">`:'<div class="ph"></div>'}<div><h3>${esc(label(l))}</h3><p>${l.note?esc(l.note)+'<br>':''}${p.price==null?'Price on WhatsApp':naira(p.price*l.n)}</p><div class="r"><span class="step"><button data-d="-1" data-i="${i}" aria-label="Fewer">−</button><output>${units(p,l.n)}</output><button data-d="1" data-i="${i}" aria-label="More">+</button></span><button data-rm="${i}">Remove</button></div></div></div>`}).join('');
  const priced=S.cart.filter(l=>find(l.id).price!=null),sum=priced.reduce((a,l)=>a+find(l.id).price*l.n,0);$('total').hidden=!priced.length;$('total').innerHTML=`<b>Total ${naira(sum)}</b>${priced.length<S.cart.length?', plus items to be priced':''}`;
  $('whereL').hidden=S.get!=='delivery';link()};
-$('lines').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.rm)S.cart.splice(+b.dataset.rm,1);else{const l=S.cart[+b.dataset.i];l.n=Math.max(1,l.n+ +b.dataset.d)}save()};
+$('lines').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.rm)S.cart.splice(+b.dataset.rm,1);else{const l=S.cart[+b.dataset.i];l.n=step(find(l.id),l.n,+b.dataset.d)}save()};
 const fill=()=>{$('who').value=S.who;$('where').value=S.where;$(S.get==='pickup'?'g1':'g2').checked=true;save()};
 for(const k of['who','where'])$(k).oninput=e=>{S[k]=e.target.value;save()};for(const g of['g1','g2'])$(g).onchange=e=>{S.get=e.target.value;save()};
 $('open').onclick=()=>{save();$('cart').showModal()};
