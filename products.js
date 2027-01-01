@@ -1,7 +1,8 @@
 /* DE-CHI'S STOCK LIST: edit this file to change what the shop shows.
    price: naira per unit, e.g. price: 4500. Leave null to show "Ask for price".
    use: which filters it appears under: women, men, bridal, everyday. */
-const SHOP = { phone: '2348039316046' };
+/* bulk: set to true to show "Tailors and fashion schools: ask us for bulk prices." */
+const SHOP = { phone: '2348039316046', bulk: false };
 
 const PHOTOS = [
   { id:'floral-jacquard', name:'Floral metallic jacquard', info:'Raised flowers with gold leaves running across a white ground. Nine colours.', use:['women','bridal'], unit:'yard', price:null,
